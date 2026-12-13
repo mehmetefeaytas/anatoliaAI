@@ -43,14 +43,22 @@ If you only want to run it, start here.
 
 ## 60-second quick start
 
+**Python 3.11+ is required** (`python3 -V`). The code uses 3.10+ syntax; macOS's system `python3` is 3.9.
+
 The deterministic core has **zero dependencies** — this is the fastest way to verify the project works:
 
 ```bash
 git clone https://github.com/mehmetefeaytas/anatoliaAI.git
 cd anatoliaAI/app
 
-python -m pytest tests/ -q            # full suite; the core needs no installs
-python -m src.eval.run --split test    # per-field precision / recall / F1
+# unit tests (normalisation + rule extraction) — needs no installs
+python3 -m unittest tests.test_normalize tests.test_extract
+
+# full suite — 25 Aug measurement: 4,052 collected, 3,999 passed, 53 skipped, 0 failed
+python3 -m unittest discover -s tests
+
+# evaluation: per-field precision / recall / F1 + hard-case subset
+python3 -m eval.run_eval --gold data/gold/gold.sample.json
 ```
 
 Nothing above needs Docker, Postgres, model downloads or an internet connection.
