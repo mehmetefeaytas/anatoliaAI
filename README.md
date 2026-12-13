@@ -63,9 +63,8 @@ python3 -m eval.run_eval --gold data/gold/gold.sample.json
 
 Nothing above needs Docker, Postgres, model downloads or an internet connection.
 
-For the UI, the API layer, or the full Docker stack, see
-[**Kurulum ve Çalıştırma Adımları**](#-2-kurulum-ve-çalıştırma-adımları) below — five paths from
-"zero dependencies" to "full offline stack".
+For the UI, the API layer, or the full Docker stack, jump to **Kurulum ve Çalıştırma Adımları**
+below — five paths, from "zero dependencies" to "full offline stack".
 
 ## Contributing
 
