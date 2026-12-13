@@ -21,6 +21,50 @@ Yürütücü: **Bilişim Vadisi**
 
 ---
 
+## English summary
+
+Anatolia AI extracts structured financial information (profit rate, term, amount, fees, campaign conditions)
+from Turkish participation-banking (interest-free finance) campaign texts. It normalises and classifies the
+extracted values, compares offers across banks, and exposes the result through a dashboard and a two-way
+chatbot (structured query ↔ RAG). Everything runs **on-premise and fully offline** — a hard requirement for
+regulated banking data.
+
+- **Open source under Apache-2.0**, no API keys required, no network calls at runtime.
+- **2,729 real documents** scraped from the ten Turkish participation banks, and a published gold set on
+  [Hugging Face](https://huggingface.co/datasets/mehmetefeaytas/katilim-bankaciligi-kampanya-gold).
+- **3,999 passing tests**, an invariant checker over 2,729 documents with zero violations, and offline proof
+  runs (single container 14/14, full stack 39/39 steps).
+- The production path is **rule-based on purpose**: the LLM layer is in the code and was measured, and the
+  measurement is why it is not in production. Eight configurations across two devices all failed the
+  acceptance gate — see the [ablation report](app/docs/rapor/ablasyon.md).
+
+The sections below are in Turkish and go deep into method, metrics and the decisions we reversed.
+If you only want to run it, start here.
+
+## 60-second quick start
+
+The deterministic core has **zero dependencies** — this is the fastest way to verify the project works:
+
+```bash
+git clone https://github.com/mehmetefeaytas/anatoliaAI.git
+cd anatoliaAI/app
+
+python -m pytest tests/ -q            # full suite; the core needs no installs
+python -m src.eval.run --split test    # per-field precision / recall / F1
+```
+
+Nothing above needs Docker, Postgres, model downloads or an internet connection.
+
+For the UI, the API layer, or the full Docker stack, see
+[**Kurulum ve Çalıştırma Adımları**](#-2-kurulum-ve-çalıştırma-adımları) below — five paths from
+"zero dependencies" to "full offline stack".
+
+## Contributing
+
+Issues and pull requests are welcome — in Turkish or English.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; it is short and it explains how to run the tests
+before opening a PR.
+
 Anatolia AI, Türkiye'deki katılım bankalarının (faizsiz finans) resmî
 sitelerindeki kampanya ve ürün metinlerinden finansal bilgiyi çıkarıyor; bu
 bilgiyi normalize ediyor, sınıflandırıyor ve bankalar arasında karşılaştırıyor.
